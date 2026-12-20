@@ -2,7 +2,7 @@ import numpy as np
 import pandas as pd
 import pytest
 
-from food_inflation.forecasting.evaluation import diebold_mariano
+from food_inflation.forecasting.evaluation import diebold_mariano, loss_gain_interval
 from food_inflation.forecasting.models import MODELS, MONTH_MODELS
 from food_inflation.forecasting.walk_forward import forecast_month, model_table
 from food_inflation.forecasting.windows import Expanding, ExponentialDecay, FixedStart, Rolling
@@ -98,3 +98,18 @@ def test_recent_food_mean_uses_only_published_months():
     published = (levels["food"].pct_change() * 100).loc[: target - pd.DateOffset(months=2)]
 
     assert table.loc[target, "recent_food_mean"] == pytest.approx(published.iloc[-12:].mean())
+
+
+def test_loss_gain_interval_matches_the_one_sided_test():
+    rng = np.random.default_rng(4)
+    actual = rng.normal(size=80)
+    forecasts = pd.DataFrame({
+        "actual": actual,
+        "close": actual + rng.normal(scale=0.8, size=80),
+        "far": actual + rng.normal(scale=1.2, size=80),
+    })
+
+    gain, low, high = loss_gain_interval(forecasts, "close", "far", level=0.90)
+
+    assert low < gain < high
+    assert (low > 0) == (diebold_mariano(forecasts, "close", "far") < 0.05)

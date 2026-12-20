@@ -34,6 +34,7 @@ two thirds of them, but they are published only once the month is over.
 | [10 Final test](notebooks/10_final_test.ipynb) | Scores the final design once on January 2024 – September 2026. |
 | [11 Food inflation shocks](notebooks/11_food_inflation_shocks.ipynb) | Splits the surprises by food group and tests whether data known in advance, including minimum wage rises, explain them. |
 | [12 End-of-month nowcast](notebooks/12_end_of_month_nowcast.ipynb) | Estimates a finished month from same-month ITO prices and USD/TRY, two days before TÜİK publishes. |
+| [13 Robustness and ablation](notebooks/13_robustness_and_ablation.ipynb) | The main result with a 95% interval, checks that try to overturn it, and the model with and without recent-month weighting. |
 
 ## Run the project
 
@@ -120,7 +121,9 @@ and any figures for each presentation in its milestone folder.
 The [checkpoint presentation materials](reports/progress/checkpoint-presentation-materials.md)
 collect the findings, slide figures, and proposed next experiments.
 The [final presentation materials](reports/final/final-presentation-materials.md)
-collect the final results and the figures saved by notebooks 10–12.
+collect the final results and the figures saved by notebooks 10–13. The
+[final slides](reports/final/BreakingBread_Final_Slides.pdf) use these figures, and the
+[script](reports/final/final-presentation-script.md) has the talk and likely questions.
 
 ## Checks
 
@@ -138,6 +141,7 @@ uv run jupyter nbconvert --to notebook --execute --inplace notebooks/09_model_im
 uv run jupyter nbconvert --to notebook --execute --inplace notebooks/10_final_test.ipynb
 uv run jupyter nbconvert --to notebook --execute --inplace notebooks/11_food_inflation_shocks.ipynb
 uv run jupyter nbconvert --to notebook --execute --inplace notebooks/12_end_of_month_nowcast.ipynb
+uv run jupyter nbconvert --to notebook --execute --inplace notebooks/13_robustness_and_ablation.ipynb
 ```
 
 Rerunning notebook 10 reproduces the final test. Its design must not change.

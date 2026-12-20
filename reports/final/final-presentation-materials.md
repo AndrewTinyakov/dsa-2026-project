@@ -6,14 +6,21 @@
 
 **No.** On the 33 months we held back until the end, January 2024 – September 2026, the model with all outside data was no more accurate than the same model without them. The simple average for the same calendar month was the most accurate method. [Final test](../../notebooks/10_final_test.ipynb)
 
-## Suggested presentation order
+## Slides and script
 
-1. **Since the checkpoint.** At the checkpoint, the forecasts for 2021–2023 missed by 4.5–4.7 pp RMSE and were far too low on average. We fixed the decision rules before each experiment and kept 2024–2026 locked until the end.
-2. **What we tried.** Training windows, simple benchmarks, a one-month USD/TRY lag, five new data sources, calendar months, recent-month weighting.
-3. **Development result.** The outside data helped only in 2021–2023.
-4. **Final test.** The answer is no.
-5. **Why.** Where the shocks come from, and why no data published in advance can see them.
-6. **What would work.** Same-month prices estimate a finished month well. That is a different question, and the basis for future work.
+The [slides](BreakingBread_Final_Slides.pdf) tell what changed since the checkpoint, in the order we did it: training windows, benchmarks, new datasets, tuning, then the locked test. They still cover the brief's items in order: contribution, related work, data, method, main result, robustness, ablation, then limits and future work. One extra slide explains why the forecast fails. The [script](final-presentation-script.md) times each slide and lists likely questions.
+
+## Related work
+
+| Theme | Study | Finding |
+|---|---|---|
+| Simple forecasts are hard to beat | Stock and Watson (2007), *Journal of Money, Credit and Banking* 39(s1), 3–33 | Univariate models forecast US inflation about as well as richer ones. |
+| | Akdoğan et al. (2013), *Economic Modelling* 33, 312–325 | For Turkish headline CPI, richer models beat a random walk by about 30%. |
+| The lira and world food prices pass through | Kara and Öğünç (2008), *Emerging Markets Finance and Trade* 44(6), 52–66 | Import-price pass-through in Turkey weakened after inflation targeting. |
+| | Furceri et al. (2016), *Oxford Economic Papers* 68(3), 665–687 | Global food price shocks raise domestic inflation most in emerging economies. |
+| Fresh prices help nowcast | Modugno (2013), *International Journal of Forecasting* 29(4), 664–675 | Nowcasts US inflation from daily, weekly and monthly data. |
+| | Soybilgen, Yazgan and Kaya (2023), *Journal of Business Cycle Research* 19, 171–190 | Online prices nowcast Turkish food inflation; USD/TRY is a poor predictor. |
+| Forecast comparison | Diebold and Mariano (1995), *Journal of Business and Economic Statistics* 13(3), 253–263; Harvey, Leybourne and Newbold (1997), *International Journal of Forecasting* 13(2), 281–291 | The test and small-sample correction used here. |
 
 ## How each forecast works
 
@@ -51,6 +58,21 @@ The outside data helped only when the lira was falling fast. The final design ad
 - **Primary test:** all datasets against no outside data, out-of-sample R² −0.02, p = 0.58. The answer is no.
 - **How big the errors are:** food inflation averaged 2.5% a month. A typical miss was 1.8 pp, and 61% of months were within 2 pp. The model gets the level right (mean error −0.2 pp) but misses the shocks.
 - **Why it matches development:** 2024–2026 were calm, falling-inflation years like 2010–2020, where the outside data never helped.
+
+## Robustness and ablation
+
+[Robustness and ablation](../../notebooks/13_robustness_and_ablation.ipynb). The error cut is the share of the baseline's squared error that the outside data remove. Intervals are two-sided 95%; p-values are one-sided Diebold–Mariano.
+
+| Check | Error cut | 95% interval | p |
+|---|---:|---:|---:|
+| Main result, 2024–2026 | −2% | −24% to 19% | 0.58 |
+| Absolute instead of squared error | 0% | −16% to 16% | 0.51 |
+| Forecast after the newest CPI release | 3% | −35% to 41% | 0.44 |
+| Three largest shocks removed | −7% | −39% to 25% | 0.66 |
+| Development, 2010–2020 | 0% | −17% to 17% | 0.52 |
+| Development, 2021–2023 | 44% | −12% to 99% | 0.06 |
+
+**Ablation.** Recent-month weighting is the method beyond the course. It lowers the final model's development RMSE from 2.39 to 2.31 pp (p = 0.15), and on the test it is slightly worse, 2.14 against 2.05. With equal weights the outside data still fail on the test (p = 0.64).
 
 ## Why the shocks cannot be forecast
 
@@ -95,6 +117,12 @@ This estimates a finished month rather than predicting one, and the 2024–2026 
 
 | Figure | Use it to show |
 |---|---|
+| [Training windows](figures/training-windows.png) | Step 1: shorter windows help the crisis but not 2018–2020. |
+| [Development path](figures/development-path.png) | How the development error fell at each step since the checkpoint. |
+| [Food inflation and the split](figures/food-inflation-and-split.png) | The series, the 2021–2023 spike and the locked test period. |
+| [Main result](figures/main-result.png) | Baseline against the final model on the test months. |
+| [Robustness and ablation](figures/robustness-and-ablation.png) | Every interval includes zero. |
+| [Ablation](figures/ablation.png) | Recent-month weighting with and without. |
 | [Final test: actual and forecast](figures/final-test-actual-and-forecast.png) | The forecast follows the seasons but misses the shocks. |
 | [Final test: error by method](figures/final-test-error-by-method.png) | No method beats the same-month mean. |
 | [Shock sources by food group](figures/shock-sources-by-food-group.png) | Vegetables and fruit cause most surprises. |
