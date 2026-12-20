@@ -5,10 +5,12 @@ description = "DSA101 project on food inflation in Turkey"
 readme = "README.md"
 requires-python = ">=3.11"
 dependencies = [
+    "hijridate>=2.5,<3",
     "pandas>=3,<4",
     "pyarrow>=18,<27",
     "python-dotenv>=1,<2",
     "requests>=2,<3",
+    "scipy>=1.14,<2",
 ]
 
 [project.scripts]

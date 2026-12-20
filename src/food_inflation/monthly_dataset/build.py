@@ -22,11 +22,14 @@ def monthly_indicators(
     return monthly.join(global_prices.add_prefix("fao_"), how="left", validate="1:1")
 
 
-def save_monthly_indicators(monthly: pd.DataFrame, interim_dir: Path) -> Path:
-    output_path = interim_dir / "monthly_indicators.parquet"
-    interim_dir.mkdir(parents=True, exist_ok=True)
-    with TemporaryDirectory(dir=interim_dir) as directory:
+def save_parquet(table: pd.DataFrame, output_path: Path) -> Path:
+    output_path.parent.mkdir(parents=True, exist_ok=True)
+    with TemporaryDirectory(dir=output_path.parent) as directory:
         temporary = Path(directory) / output_path.name
-        monthly.to_parquet(temporary)
+        table.to_parquet(temporary)
         temporary.replace(output_path)
     return output_path
+
+
+def save_monthly_indicators(monthly: pd.DataFrame, interim_dir: Path) -> Path:
+    return save_parquet(monthly, interim_dir / "monthly_indicators.parquet")

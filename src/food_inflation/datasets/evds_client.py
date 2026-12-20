@@ -1,5 +1,6 @@
 import os
 import sys
+from collections.abc import Callable
 from datetime import date
 from getpass import getpass
 from io import BytesIO
@@ -12,6 +13,8 @@ from dotenv import dotenv_values
 from .csv_snapshots import check_download
 
 EVDS_URL = "https://evds3.tcmb.gov.tr/igmevdsms-dis"
+
+Fetch = Callable[[str, date], pd.DataFrame]
 
 
 def get_api_key(project_root: Path) -> str:
@@ -29,10 +32,12 @@ def csv_columns(series: dict[str, str]) -> dict[str, str]:
     return {code.replace(".", "_"): name for code, name in series.items()}
 
 
-def download_series(name: str, series: dict[str, str], key: str, end_date: date) -> pd.DataFrame:
+def download_series(
+    name: str, series: dict[str, str], key: str, end_date: date, start_year: int = 2005
+) -> pd.DataFrame:
     yearly_tables = []
     columns = ["Tarih", *csv_columns(series), "UNIXTIME"]
-    for year in range(2005, end_date.year + 1):
+    for year in range(start_year, end_date.year + 1):
         year_end = min(date(year, 12, 31), end_date)
         url = (
             f"{EVDS_URL}/series={'-'.join(series)}&startDate=01-01-{year}"
