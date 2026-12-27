@@ -120,6 +120,8 @@ and any figures for each presentation in its milestone folder.
 
 The [checkpoint presentation materials](reports/progress/checkpoint-presentation-materials.md)
 collect the findings, slide figures, and proposed next experiments.
+The [final paper](reports/final/BreakingBread_Final_Paper.pdf) reports the forecast results,
+robustness checks, and end-of-month nowcast.
 The [final presentation materials](reports/final/final-presentation-materials.md)
 collect the final results and the figures saved by notebooks 10–13. The
 [final slides](reports/final/BreakingBread_Final_Slides.pdf) use these figures, and the
